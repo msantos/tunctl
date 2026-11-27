@@ -12,19 +12,19 @@ For IPv4 addresses, beam needs to have privileges to configure interfaces.
 To add cap_net_admin capabilities:
 
 ```bash
- sudo setcap cap_net_admin=ep /path/to/bin/beam.smp
+sudo setcap cap_net_admin=ep /path/to/bin/beam.smp
 ```
 
 To check the privileges:
 
 ```bash
- getcap /path/to/bin/beam.smp
+getcap /path/to/bin/beam.smp
 ```
 
 To remove the privileges:
 
 ```bash
- sudo setcap -r cap_net_admin=ep /path/to/bin/beam.smp
+sudo setcap -r cap_net_admin=ep /path/to/bin/beam.smp
 ```
 
 Currently, IPv6 addresses are configured by calling ifconfig using sudo
