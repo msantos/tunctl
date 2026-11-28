@@ -74,9 +74,9 @@ tunctl uses the FreeBSD tuntap legacy interface.
 3. Allow the user running tunctl to call ifconfig using sudo:
 
    ```bash
-    sudo visudo
-    youruser ALL=NOPASSWD: /sbin/ifconfig tap*
-    youruser ALL=NOPASSWD: /sbin/ifconfig tun*
+   sudo visudo
+   youruser ALL=NOPASSWD: /sbin/ifconfig tap*
+   youruser ALL=NOPASSWD: /sbin/ifconfig tun*
    ```
 
 ## EXAMPLES
@@ -84,52 +84,52 @@ tunctl uses the FreeBSD tuntap legacy interface.
 * "Passive" mode
 
   ```erlang
-    1> {ok, Ref} = tuncer:create().
-    {ok,<0.34.0>}
+  1> {ok, Ref} = tuncer:create().
+  {ok,<0.34.0>}
 
-    2> tuncer:devname(Ref).
-    <<"tap0">>
+  2> tuncer:devname(Ref).
+  <<"tap0">>
 
-    3> tuncer:up(Ref, "192.168.123.4").
-    ok
+  3> tuncer:up(Ref, "192.168.123.4").
+  ok
 
-    4> FD = tuncer:getfd(Ref).
-    9
+  4> FD = tuncer:getfd(Ref).
+  9
 
-    5> {ok, Buf} = tuncer:read(FD, 1500).
-    {ok,<<1,0,94,0,0,22,190,138,20,22,76,120,8,0,70,192,0,40,
-          0,0,64,0,1,2,200,76,192,...>>}
+  5> {ok, Buf} = tuncer:read(FD, 1500).
+  {ok,<<1,0,94,0,0,22,190,138,20,22,76,120,8,0,70,192,0,40,
+        0,0,64,0,1,2,200,76,192,...>>}
 
-    6> tuncer:destroy(Ref).
-    ok
+  6> tuncer:destroy(Ref).
+  ok
   ```
 
 * Active mode
 
   ```erlang
-    1> {ok, Ref} = tuncer:create(<<>>, [tap, no_pi, {active, true}]).
-    {ok,<0.34.0>}
+  1> {ok, Ref} = tuncer:create(<<>>, [tap, no_pi, {active, true}]).
+  {ok,<0.34.0>}
 
-    2> tuncer:devname(Ref).
-    <<"tap0">>
+  2> tuncer:devname(Ref).
+  <<"tap0">>
 
-    3> tuncer:up(Ref, "192.168.123.4").
-    ok
+  3> tuncer:up(Ref, "192.168.123.4").
+  ok
 
-    4> flush().
-    Shell got {tuntap,<0.47.0>,
-                      <<51,51,0,0,0,22,250,6,27,10,131,177,134,221,96,0,0,0,0,36,
-                        0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,2,0,0,0,0,0,0,0,0,
-                        0,0,0,0,0,22,58,0,5,2,0,0,1,0,143,0,235,206,0,0,0,1,4,0,0,
-                        0,255,2,0,0,0,0,0,0,0,0,0,1,255,10,131,177>>}
-    Shell got {tuntap,<0.47.0>,
-                      <<51,51,255,10,131,177,250,6,27,10,131,177,134,221,96,0,0,0,
-                        0,24,58,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,2,0,0,0,0,
-                        0,0,0,0,0,1,255,10,131,177,135,0,98,169,0,0,0,0,254,128,0,
-                        0,0,0,0,0,248,6,27,255,254,10,131,177>>}
+  4> flush().
+  Shell got {tuntap,<0.47.0>,
+                    <<51,51,0,0,0,22,250,6,27,10,131,177,134,221,96,0,0,0,0,36,
+                      0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,2,0,0,0,0,0,0,0,0,
+                      0,0,0,0,0,22,58,0,5,2,0,0,1,0,143,0,235,206,0,0,0,1,4,0,0,
+                      0,255,2,0,0,0,0,0,0,0,0,0,1,255,10,131,177>>}
+  Shell got {tuntap,<0.47.0>,
+                    <<51,51,255,10,131,177,250,6,27,10,131,177,134,221,96,0,0,0,
+                      0,24,58,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,2,0,0,0,0,
+                      0,0,0,0,0,1,255,10,131,177,135,0,98,169,0,0,0,0,254,128,0,
+                      0,0,0,0,0,248,6,27,255,254,10,131,177>>}
 
-    5> tuncer:destroy(Ref).
-    ok
+  5> tuncer:destroy(Ref).
+  ok
   ```
 
 ### vpwn
