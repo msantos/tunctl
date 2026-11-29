@@ -15,7 +15,6 @@
 -module(vpwn_active).
 -export([start/3]).
 
-
 start(Node, SrcIP, DstIP) ->
     Pid = peer(Node, addr(SrcIP), addr(DstIP)),
 

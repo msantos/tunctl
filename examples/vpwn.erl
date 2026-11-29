@@ -36,7 +36,7 @@ peer(N, _, _) when is_pid(N) ->
 
 read(FD, Pid) ->
     case tuncer:read(FD, 16#FFFF) of
-        {error,eagain} ->
+        {error, eagain} ->
             timer:sleep(10),
             read(FD, Pid);
         {ok, Data} ->
