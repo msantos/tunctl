@@ -1,4 +1,3 @@
-%%
 %% VPN over Erlang distribution protocol
 %%
 %% Usage:
